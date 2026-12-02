@@ -1,9 +1,13 @@
 # https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+# A new version has to be a week old before Dependabot proposes it: minor and
+# patch updates merge on their own once CI passes (dependabot-auto-merge.yml).
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: ci
